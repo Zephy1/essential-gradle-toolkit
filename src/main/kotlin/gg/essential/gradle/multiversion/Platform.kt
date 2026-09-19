@@ -4,6 +4,7 @@ import gg.essential.Versions
 import org.gradle.api.GradleException
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 data class Platform(
     val mcVersion: Int,
@@ -30,6 +31,14 @@ data class Platform(
         mcVersion >= 11800 -> JavaVersion.VERSION_17
         mcVersion >= 11700 -> JavaVersion.VERSION_16
         else -> JavaVersion.VERSION_1_8
+    }
+    val jvmTarget = when (javaVersion) {
+        JavaVersion.VERSION_1_8 -> JvmTarget.JVM_1_8
+        JavaVersion.VERSION_11 -> JvmTarget.JVM_11
+        JavaVersion.VERSION_17 -> JvmTarget.JVM_17
+        JavaVersion.VERSION_21 -> JvmTarget.JVM_21
+        JavaVersion.VERSION_25 -> JvmTarget.JVM_25
+        else -> JvmTarget.fromTarget(javaVersion.toString())
     }
 
     override fun toString(): String {
