@@ -45,7 +45,11 @@ dependencies {
     if (platform.isFabric) {
 		modImplementation(prop("fabric-loader", "net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER_VERSION}"))
         platform.fabricApiVersion?.let {
-            modImplementation("net.fabricmc.fabric-api:fabric-api:${it}")
+            if (it.contains("0.2.7+build")) {
+                modImplementation("net.fabricmc:fabric:${it}")
+            } else {
+                modImplementation("net.fabricmc.fabric-api:fabric-api:${it}")
+            }
         }
         platform.fabricKotlinVersion?.let {
             modImplementation("net.fabricmc:fabric-language-kotlin:${it}")
