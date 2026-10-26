@@ -1,12 +1,12 @@
 package gg.essential
 
 object Versions {
-    const val FABRIC_LOADER_VERSION = "0.19.5"
+    const val FABRIC_LOADER_VERSION = "0.20.1"
     const val LEGACY_FABRIC_LOADER_VERSION = "1.13.2"
-    const val FABRIC_LANGUAGE_KOTLIN_VERSION = "1.14.1+kotlin.2.4.20"
+    const val FABRIC_LANGUAGE_KOTLIN_VERSION = "1.14.2+kotlin.2.4.21"
 
     val FABRIC_API_VERSIONS = mapOf(
-        260300 to "0.161.0+26.3",
+        260300 to "0.165.0+26.3",
         260200 to "0.161.0+26.2",
         260102 to "0.155.3+26.1.2",
         260101 to "0.145.4+26.1.1",
