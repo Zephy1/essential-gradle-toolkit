@@ -3,6 +3,7 @@ package gg.essential
 import com.replaymod.gradle.preprocess.PreprocessExtension
 import com.replaymod.gradle.preprocess.PreprocessPlugin
 import gg.essential.gradle.multiversion.Platform
+import gg.essential.gradle.util.fixLoomLWJGLVersionParsing
 import net.fabricmc.loom.LoomGradlePlugin
 import net.fabricmc.loom.LoomNoRemapGradlePlugin
 import net.fabricmc.loom.api.LoomGradleExtensionAPI
@@ -41,6 +42,8 @@ fun setupLoomPlugin() {
     } else {
         apply<LoomGradlePlugin>()
     }
+
+    fixLoomLWJGLVersionParsing()
 
     extensions.configure<LoomGradleExtensionAPI> {
         runConfigs.all {
